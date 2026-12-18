@@ -31,6 +31,22 @@ Its responsibilities include:
 - Maintaining responsive layouts across different screen sizes.
 - Ensuring maintainable and consistent frontend code.
 
+## Administrator Portal
+
+The admin portal is available at `/admin/login`. It includes a protected dashboard,
+student directory, student registration and profile views, and data-backed
+management pages for teachers, academic years, classes, subjects, examinations,
+notices/events, and audit logs. These pages use the backend API and show empty
+states when the database has no records; they do not seed sample records.
+Administrator sessions use the backend's HttpOnly authentication cookie.
+
+Set `VITE_API_URL` to the backend API root (defaults to
+`http://localhost:5000/api`). The admin service uses live API requests; the
+backend must be running and its MySQL schema applied before using the forms.
+
+Tailwind theme tokens for the Virtual Gyan palette, typography, spacing, and
+transitions are defined in `tailwind.config.cjs`.
+
 ## Technology Stack
 
 | Technology | Purpose |

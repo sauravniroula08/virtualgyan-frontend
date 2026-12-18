@@ -1,7 +1,41 @@
-import Login from './Login'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { ProtectedRoute } from './components/ProtectedRoute'
+import { AdminLayout } from './layouts/AdminLayout'
+import AcademicYearsPage from './pages/admin/AcademicYearsPage'
+import AddStudentPage from './pages/admin/AddStudentPage'
+import AdminDashboardPage from './pages/admin/AdminDashboardPage'
+import AdminLoginPage from './pages/admin/AdminLoginPage'
+import AuditLogsPage from './pages/admin/AuditLogsPage'
+import ClassesPage from './pages/admin/ClassesPage'
+import ExaminationsPage from './pages/admin/ExaminationsPage'
+import NoticesPage from './pages/admin/NoticesPage'
+import StudentDetailsPage from './pages/admin/StudentDetailsPage'
+import StudentListPage from './pages/admin/StudentListPage'
+import SubjectsPage from './pages/admin/SubjectsPage'
+import TeachersPage from './pages/admin/TeachersPage'
 
-function App() {
-  return <Login />
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboardPage />} />
+          <Route path="dashboard" element={<AdminDashboardPage />} />
+          <Route path="students" element={<StudentListPage />} />
+          <Route path="students/new" element={<AddStudentPage />} />
+          <Route path="students/:id" element={<StudentDetailsPage />} />
+          <Route path="teachers" element={<TeachersPage />} />
+          <Route path="academic-years" element={<AcademicYearsPage />} />
+          <Route path="classes" element={<ClassesPage />} />
+          <Route path="subjects" element={<SubjectsPage />} />
+          <Route path="examinations" element={<ExaminationsPage />} />
+          <Route path="notices" element={<NoticesPage />} />
+          <Route path="audit-logs" element={<AuditLogsPage />} />
+        </Route>
+      </Route>
+      <Route path="/" element={<Navigate to="/admin" replace />} />
+      <Route path="*" element={<Navigate to="/admin" replace />} />
+    </Routes>
+  )
 }
-
-export default App

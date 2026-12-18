@@ -1,27 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   font-family: Inter, sans-serif;
+  color: #182230;
+  background: #f6f7fb;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  color: #182230;
-  background: #f6f7fb;
-
   font-optical-sizing: auto;
+  font-weight: 400;
+  --primary: #172554;
+  --on-primary: #ffffff;
+  --primary-container: #eff0ff;
+  --on-primary-container: #071747;
+  --secondary: #243b64;
+  --on-secondary: #ffffff;
+  --secondary-container: #edf0ff;
+  --on-secondary-container: #001a40;
+  --accent: #e9a23b;
+  --on-accent: #2a1800;
+  --accent-container: #ffeedd;
+  --on-accent-container: #462a00;
+  --background: #f6f7fb;
+  --surface: #ffffff;
+  --surface-container-low: #f6f7fb;
+  --surface-container: #f2f0f5;
+  --on-surface: #182230;
+  --on-surface-variant: #667085;
+  --outline: #e4e7ec;
+  --outline-variant: #d0d5dd;
+  --success: #16845b;
+  --on-success: #ffffff;
+  --success-container: #ecfdf3;
+  --on-success-container: #003824;
+  --error: #c43232;
+  --on-error: #ffffff;
+  --error-container: #ffedeb;
+  --on-error-container: #68000a;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-}
-
-button,
-input {
-  font: inherit;
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  letter-spacing: normal;
+  text-transform: none;
+  word-wrap: normal;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
 }
