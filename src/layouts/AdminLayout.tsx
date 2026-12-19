@@ -36,8 +36,8 @@ export function AdminLayout() {
       {mobileOpen && <button className="sidebar-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
       <aside className={`admin-sidebar ${mobileOpen ? 'is-open' : ''}`}>
         <NavLink to="/admin" className="brand">
-          <span className="brand-icon"><span className="material-symbols-outlined">school</span></span>
-          <span><strong>Virtual Gyan Nepal</strong><small>Admin Portal</small></span>
+          <img className="brand-logo" src="/college-logo.jpg" alt="Itahari International College" />
+          <span><small>Admin Portal</small></span>
         </NavLink>
         <nav className="side-nav" aria-label="Administrator navigation">
           <NavLink to="/admin" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={() => setMobileOpen(false)}>

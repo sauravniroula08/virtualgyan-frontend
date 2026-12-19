@@ -3,12 +3,17 @@ import type { AuthenticatedUser } from '../types'
 
 export type { AuthenticatedUser, UserRole } from '../types'
 
-export async function login(email: string, password: string, remember: boolean) {
+export async function login(
+  identifier: string,
+  password: string,
+  remember: boolean,
+  portal: 'admin' | 'student' = 'admin',
+) {
   const { data } = await api.post<{ user: AuthenticatedUser }>('/auth/login', {
-    username: email,
+    username: identifier,
     password,
     remember,
-    portal: 'admin',
+    portal,
   })
   return data.user
 }

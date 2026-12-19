@@ -34,32 +34,37 @@ export default function AdminLoginPage() {
     <main className="login-page">
       <div className="login-content">
         <header className="login-brand">
-          <span className="brand-icon"><Icon name="school" /></span>
-          <h1>Virtual Gyan Nepal</h1>
-          <p>Web-Based Student Management System</p>
+          <div className="login-logo-frame">
+            <img className="login-logo" src="/college-logo.jpg" alt="Itahari International College" />
+          </div>
+          <span className="portal-badge"><Icon name="admin_panel_settings" />Administrator Portal</span>
+          <p>Student Management System</p>
         </header>
-        <section className="login-card">
+        <section className="login-card" aria-labelledby="admin-login-title">
           <div className="section-heading">
-            <h2>Administrator Portal Sign In</h2>
-            <p>Enter your administrator credentials to access the portal.</p>
+            <h2 id="admin-login-title">Administrator sign in</h2>
+            <p>Sign in with your administrator credentials to manage students, faculty, academic records, and system settings.</p>
           </div>
           <form className="login-form" onSubmit={submit}>
-            <label className="form-field"><span>Email address</span><span className="field-control">
-              <Icon name="mail" /><input type="email" name="email" placeholder="name@example.com" autoComplete="username" required />
+            <label className="form-field"><span>Administrator ID or email</span><span className="field-control">
+              <Icon name="shield_person" /><input type="text" name="email" placeholder="Enter your administrator ID or email" autoComplete="username" required />
             </span></label>
             <label className="form-field"><span>Password</span><span className="field-control">
               <Icon name="lock" /><input type={passwordVisible ? 'text' : 'password'} name="password" placeholder="Enter your password" autoComplete="current-password" required />
-              <button type="button" className="visibility-button" onClick={() => setPasswordVisible((visible) => !visible)} aria-label={passwordVisible ? 'Hide password' : 'Show password'}>{<Icon name={passwordVisible ? 'visibility_off' : 'visibility'} />}</button>
+              <button type="button" className="visibility-button" onClick={() => setPasswordVisible((visible) => !visible)} aria-label={passwordVisible ? 'Hide password' : 'Show password'} aria-pressed={passwordVisible}><Icon name={passwordVisible ? 'visibility_off' : 'visibility'} /></button>
             </span></label>
-            <label className="remember-option"><input type="checkbox" name="remember" defaultChecked /><span>Remember me</span></label>
+            <div className="login-form-options">
+              <label className="remember-option"><input type="checkbox" name="remember" defaultChecked /><span>Remember me</span></label>
+              <a className="forgot-link" href="#forgot-password">Forgot password?</a>
+            </div>
             <button type="submit" className="button button-primary login-submit" disabled={submitting}>
-              {submitting ? 'Signing in…' : 'Sign In'} <Icon name={submitting ? 'progress_activity' : 'arrow_forward'} />
+              {submitting ? 'Signing in…' : 'Sign In to Admin Portal'} <Icon name={submitting ? 'progress_activity' : 'arrow_forward'} />
             </button>
             {error && <div className="alert-error" role="alert"><Icon name="error" /><span>{error}</span></div>}
           </form>
-          <div className="account-notice"><Icon name="info" /><p>Accounts are issued by school administration. Public registration is disabled.</p></div>
+          <div className="account-notice"><Icon name="info" /><p>Restricted to authorized college administrators.</p></div>
         </section>
-        <footer className="login-footer">Virtual Gyan Nepal · Demo Academic Environment (2083 BS)</footer>
+        <footer className="login-footer">Itahari International College · Demo Academic Environment (2083 BS)</footer>
       </div>
     </main>
   )

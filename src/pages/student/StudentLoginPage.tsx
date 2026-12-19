@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
-import './App.css'
-import { login } from './services/authApi'
+import '../../App.css'
+import { Icon } from '../../components/AdminPrimitives'
+import { login } from '../../services/authApi'
 
-function Login() {
+function StudentLoginPage() {
   const [passwordVisible, setPasswordVisible] = useState(false)
   const [message, setMessage] = useState('')
   const [messageType, setMessageType] = useState<'error' | 'success'>('error')
@@ -19,7 +20,7 @@ function Login() {
     const remember = formData.get('remember') === 'on'
 
     try {
-      const user = await login(username, password, remember)
+      const user = await login(username, password, remember, 'student')
       setMessage(`Signed in successfully as ${user.username} (${user.role}).`)
       setMessageType('success')
     } catch (error) {
@@ -31,31 +32,27 @@ function Login() {
   }
 
   return (
-    <main className="sign-in-page">
-      <div className="sign-in-content">
-        <header className="brand-header">
-          <div className="brand-icon" aria-hidden="true">
-            <span className="material-symbols-outlined">school</span>
+    <main className="login-page">
+      <div className="login-content">
+        <header className="login-brand">
+          <div className="login-logo-frame">
+            <img className="login-logo" src="/college-logo.jpg" alt="Itahari International College" />
           </div>
-          <div className="brand-copy">
-            <h1>Virtual Gyan Nepal</h1>
-            <p>Web-Based Student Management System</p>
-          </div>
+          <span className="portal-badge"><Icon name="school" />Student Portal</span>
+          <p>Web-Based Student Management System</p>
         </header>
 
-        <section className="sign-in-card" aria-labelledby="sign-in-title">
-          <div className="card-heading">
+        <section className="login-card" aria-labelledby="sign-in-title">
+          <div className="section-heading">
             <h2 id="sign-in-title">Sign in to your portal</h2>
             <p>Enter your institutional credentials provided by your school administrator.</p>
           </div>
 
-          <form className="sign-in-form" onSubmit={handleSubmit}>
-            <label className="field">
-              <span className="field-label">Username or email</span>
-              <span className="input-wrapper">
-                <span className="material-symbols-outlined input-icon" aria-hidden="true">
-                  person
-                </span>
+          <form className="login-form" onSubmit={handleSubmit}>
+            <label className="form-field">
+              <span>Username or email</span>
+              <span className="field-control">
+                <Icon name="person" />
                 <input
                   type="text"
                   name="username"
@@ -66,12 +63,10 @@ function Login() {
               </span>
             </label>
 
-            <label className="field">
-              <span className="field-label">Password</span>
-              <span className="input-wrapper">
-                <span className="material-symbols-outlined input-icon" aria-hidden="true">
-                  lock
-                </span>
+            <label className="form-field">
+              <span>Password</span>
+              <span className="field-control">
+                <Icon name="lock" />
                 <input
                   type={passwordVisible ? 'text' : 'password'}
                   name="password"
@@ -86,14 +81,12 @@ function Login() {
                   aria-label={passwordVisible ? 'Hide password' : 'Show password'}
                   aria-pressed={passwordVisible}
                 >
-                  <span className="material-symbols-outlined" aria-hidden="true">
-                    {passwordVisible ? 'visibility_off' : 'visibility'}
-                  </span>
+                  <Icon name={passwordVisible ? 'visibility_off' : 'visibility'} />
                 </button>
               </span>
             </label>
 
-            <div className="form-options">
+            <div className="login-form-options">
               <label className="remember-option">
                 <input type="checkbox" name="remember" defaultChecked />
                 <span>Remember me</span>
@@ -103,33 +96,26 @@ function Login() {
               </a>
             </div>
 
-            <button className="sign-in-button" type="submit" disabled={isSubmitting}>
-              <span>{isSubmitting ? 'Signing in…' : 'Sign In'}</span>
-              <span className="material-symbols-outlined" aria-hidden="true">
-                {isSubmitting ? 'progress_activity' : 'arrow_forward'}
-              </span>
+            <button className="button button-primary login-submit" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Signing in…' : 'Sign In'} <Icon name={isSubmitting ? 'progress_activity' : 'arrow_forward'} />
             </button>
             {message && (
-              <p className={`form-message form-message--${messageType}`} role="status">
+              <p className={`login-feedback login-feedback--${messageType}`} role={messageType === 'error' ? 'alert' : 'status'}>
                 {message}
               </p>
             )}
           </form>
 
           <div className="account-notice">
-            <span className="material-symbols-outlined" aria-hidden="true">
-              info
-            </span>
+            <Icon name="info" />
             <p>Accounts are issued by school administration. Public registration is disabled.</p>
           </div>
         </section>
 
-        <footer className="page-footer">
-          <p>Virtual Gyan Nepal · Demo Academic Environment (2083 BS)</p>
-        </footer>
+        <footer className="login-footer">Itahari International College · Demo Academic Environment (2083 BS)</footer>
       </div>
     </main>
   )
 }
 
-export default Login
+export default StudentLoginPage

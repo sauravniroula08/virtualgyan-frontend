@@ -13,10 +13,12 @@ import StudentDetailsPage from './pages/admin/StudentDetailsPage'
 import StudentListPage from './pages/admin/StudentListPage'
 import SubjectsPage from './pages/admin/SubjectsPage'
 import TeachersPage from './pages/admin/TeachersPage'
+import StudentLoginPage from './pages/student/StudentLoginPage'
 
 export default function App() {
   return (
     <Routes>
+      <Route path="/login" element={<StudentLoginPage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
       <Route element={<ProtectedRoute />}>
         <Route path="/admin" element={<AdminLayout />}>
@@ -34,8 +36,8 @@ export default function App() {
           <Route path="audit-logs" element={<AuditLogsPage />} />
         </Route>
       </Route>
-      <Route path="/" element={<Navigate to="/admin" replace />} />
-      <Route path="*" element={<Navigate to="/admin" replace />} />
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   )
 }

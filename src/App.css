@@ -34,6 +34,14 @@
   text-decoration: none;
 }
 
+.brand-logo {
+  display: block;
+  width: 124px;
+  height: auto;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
 .brand-icon {
   display: inline-flex;
   width: 36px;
@@ -1508,21 +1516,41 @@ td.medium {
   text-align: center;
 }
 
-.login-brand .brand-icon {
-  width: 48px;
-  height: 48px;
+.login-logo-frame {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgb(16 24 40 / 8%);
 }
 
-.login-brand .brand-icon .material-symbols-outlined {
-  font-size: 24px;
+.login-logo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 56px;
+  object-fit: contain;
 }
 
-.login-brand h1 {
-  margin: 0;
-  font-size: 24px;
-  line-height: 32px;
-  letter-spacing: -0.25px;
+.portal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 600;
+}
+
+.portal-badge .material-symbols-outlined {
+  font-size: 16px;
 }
 
 .login-brand p {
@@ -1562,6 +1590,27 @@ td.medium {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.login-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.forgot-link {
+  color: #1e3a8a;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  color: #2b4c9b;
+  text-decoration: underline;
 }
 
 .field-control {
@@ -1622,6 +1671,26 @@ td.medium {
 .login-submit {
   width: 100%;
   margin-top: 4px;
+}
+
+.login-feedback {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.login-feedback--error {
+  color: var(--on-error-container);
+  background: var(--error-container);
+  border: 1px solid rgb(196 50 50 / 20%);
+}
+
+.login-feedback--success {
+  color: var(--on-success-container);
+  background: var(--success-container);
+  border: 1px solid rgb(22 132 91 / 20%);
 }
 
 .account-notice {
@@ -1878,6 +1947,10 @@ td.medium {
 
   .login-card {
     padding: 24px;
+  }
+
+  .login-logo-frame {
+    padding-inline: 16px;
   }
 
   .form-actions .button {
